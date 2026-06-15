@@ -372,3 +372,16 @@ function strip_single_line_comments(code_str) {
 function strip_multiline_comments(code_str) {
     return code_str.replace(/\/\*[\s\S]*?\*\//g, '');
 }
+
+
+
+
+
+
+
+
+
+
+function strip_console_logs(code_str) {
+    return code_str.replace(/\bconsole\.log\s*\([\s\S]*?\);?/g, '');
+}
