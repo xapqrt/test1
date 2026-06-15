@@ -16,3 +16,29 @@ const files_state = {
     flat_files: {},
     active_file_path: null
 };
+
+
+
+
+
+
+
+
+
+
+['dragenter', 'dragover', 'dragleave', 'drop'].forEach(evt_name => {
+    window.addEventListener(evt_name, e => e.preventDefault());
+    drop_zone_thing.addEventListener(evt_name, e => e.preventDefault());
+});
+
+['dragenter', 'dragover'].forEach(evt_name => {
+    drop_zone_thing.addEventListener(evt_name, () => {
+        drop_zone_thing.classList.add('dragover_active');
+    });
+});
+
+['dragleave', 'drop'].forEach(evt_name => {
+    drop_zone_thing.addEventListener(evt_name, () => {
+        drop_zone_thing.classList.remove('dragover_active');
+    });
+});
