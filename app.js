@@ -74,6 +74,10 @@ drop_zone_thing.addEventListener('drop', e => {
 
 
 function traverse_dropped_entry(entry_node, target_path_string = '') {
+    const skip_names_list = ['node_modules', '.git', '.venv', 'dist', 'build', '.DS_Store'];
+    if (skip_names_list.includes(entry_node.name) || entry_node.name.startsWith('.')) {
+        return;
+    }
     const full_node_path = target_path_string ? `${target_path_string}/${entry_node.name}` : entry_node.name;
     if (entry_node.isFile) {
         entry_node.file(loaded_file => {
