@@ -432,3 +432,20 @@ function run_squeezer_and_stats() {
     update_stats_dashboard();
     update_code_preview_panel();
 }
+
+
+
+
+
+
+
+
+
+
+function estimate_token_count(text_str) {
+    if (!text_str) {
+        return 0;
+    }
+    const token_guess = Math.ceil(text_str.length / 4);
+    return token_guess;
+}
