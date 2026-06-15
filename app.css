@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+    --bg-main: hsl(224, 25%, 10%);
+    --bg-card: hsl(224, 25%, 14%);
+    --bg-input: hsl(224, 25%, 18%);
+    --border-color: hsl(224, 20%, 22%);
+    --text-primary: hsl(210, 40%, 96%);
+    --text-secondary: hsl(215, 20%, 65%);
+    --accent: hsl(160, 84%, 42%);
+    --accent-hover: hsl(160, 84%, 48%);
+    --accent-dim: hsla(160, 84%, 42%, 0.15);
+    --shadow-main: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
