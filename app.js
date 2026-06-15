@@ -498,3 +498,24 @@ function update_code_preview_panel() {
         code_preview_block.textContent = 'Select a file to preview...';
     }
 }
+
+
+
+
+
+
+
+
+
+
+function generate_squeezed_prompt() {
+    let result_prompt_str = '';
+    Object.keys(files_state.flat_files).forEach(file_path => {
+        const file_entry = files_state.flat_files[file_path];
+        if (file_entry.checked) {
+            const extension_part = file_path.split('.').pop() || 'js';
+            result_prompt_str += `File: /${file_path}\n\n\`\`\`${extension_part}\n${file_entry.squeezed}\n\`\`\`\n\n`;
+        }
+    });
+    return result_prompt_str;
+}
