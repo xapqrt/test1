@@ -116,3 +116,38 @@ function process_single_file(file_ref, file_path_string) {
     };
     file_reader_inst.readAsText(file_ref);
 }
+
+
+
+
+
+
+
+
+
+
+function store_file_in_state(file_path_string, text_content) {
+    files_state.flat_files[file_path_string] = {
+        checked: true,
+        raw: text_content,
+        squeezed: ''
+    };
+    const path_parts_array = file_path_string.split('/');
+    let current_node_level = files_state.tree;
+    path_parts_array.forEach((part_name, idx_num) => {
+        const is_file_node = idx_num === path_parts_array.length - 1;
+        if (!current_node_level[part_name]) {
+            current_node_level[part_name] = {
+                name: part_name,
+                path: path_parts_array.slice(0, idx_num + 1).join('/'),
+                isFile: is_file_node,
+                children: is_file_node ? null : {}
+            };
+        }
+        if (!is_file_node) {
+            current_node_level = current_node_level[part_name].children;
+        }
+    });
+    run_squeezer_and_stats();
+    rebuild_visual_tree_ui();
+}
