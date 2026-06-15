@@ -191,3 +191,72 @@ function toggle_folder_checkboxes(node_tree_branch, checked_bool) {
     run_squeezer_and_stats();
     rebuild_visual_tree_ui();
 }
+
+
+
+
+
+
+
+
+
+
+function rebuild_visual_tree_ui() {
+    the_file_tree.innerHTML = '';
+    const root_element_wrapper = generate_tree_element(files_state.tree);
+    the_file_tree.appendChild(root_element_wrapper);
+}
+
+
+
+
+
+
+
+
+
+
+function generate_tree_element(node_branch_obj) {
+    const parent_node_wrapper = document.createElement('div');
+    parent_node_wrapper.className = 'tree_node';
+    
+    Object.keys(node_branch_obj).forEach(node_key => {
+        const item_node = node_branch_obj[node_key];
+        const node_element_row = document.createElement('div');
+        node_element_row.className = 'tree_node_row';
+        
+        const node_icon_span = document.createElement('span');
+        node_icon_span.className = 'node_icon';
+        node_icon_span.textContent = item_node.isFile ? '📄' : '📁';
+        
+        const node_name_span = document.createElement('span');
+        node_name_span.className = 'node_name';
+        node_name_span.textContent = item_node.name;
+        
+        node_element_row.appendChild(node_icon_span);
+        node_element_row.appendChild(node_name_span);
+        
+        const node_container = document.createElement('div');
+        node_container.className = item_node.isFile ? 'file_node' : 'folder_node';
+        node_container.appendChild(node_element_row);
+        
+        if (!item_node.isFile && item_node.children) {
+            const child_container_div = document.createElement('div');
+            child_container_div.className = 'tree_node_children';
+            
+            const rendered_children = generate_tree_element(item_node.children);
+            child_container_div.appendChild(rendered_children);
+            node_container.appendChild(child_container_div);
+            
+            node_element_row.addEventListener('click', (e) => {
+                if (e.target.tagName !== 'INPUT') {
+                    node_container.classList.toggle('collapsed_folder');
+                }
+            });
+        }
+        
+        parent_node_wrapper.appendChild(node_container);
+    });
+    
+    return parent_node_wrapper;
+}
