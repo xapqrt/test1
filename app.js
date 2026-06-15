@@ -225,6 +225,20 @@ function generate_tree_element(node_branch_obj) {
         const node_element_row = document.createElement('div');
         node_element_row.className = 'tree_node_row';
         
+        const checkbox_input_el = document.createElement('input');
+        checkbox_input_el.type = 'checkbox';
+        if (item_node.isFile) {
+            checkbox_input_el.checked = files_state.flat_files[item_node.path]?.checked ?? true;
+            checkbox_input_el.addEventListener('change', () => {
+                toggle_file_checkbox(item_node.path, checkbox_input_el.checked);
+            });
+        } else {
+            checkbox_input_el.checked = check_if_folder_checked(item_node.children);
+            checkbox_input_el.addEventListener('change', () => {
+                toggle_folder_checkboxes(item_node.children, checkbox_input_el.checked);
+            });
+        }
+        
         const node_icon_span = document.createElement('span');
         node_icon_span.className = 'node_icon';
         node_icon_span.textContent = item_node.isFile ? '📄' : '📁';
@@ -233,6 +247,7 @@ function generate_tree_element(node_branch_obj) {
         node_name_span.className = 'node_name';
         node_name_span.textContent = item_node.name;
         
+        node_element_row.appendChild(checkbox_input_el);
         node_element_row.appendChild(node_icon_span);
         node_element_row.appendChild(node_name_span);
         
@@ -259,4 +274,30 @@ function generate_tree_element(node_branch_obj) {
     });
     
     return parent_node_wrapper;
+}
+
+
+
+
+
+
+
+
+
+
+function check_if_folder_checked(node_tree_branch) {
+    let all_checked_state = true;
+    Object.keys(node_tree_branch).forEach(node_key => {
+        const item_node = node_tree_branch[node_key];
+        if (item_node.isFile) {
+            if (files_state.flat_files[item_node.path] && !files_state.flat_files[item_node.path].checked) {
+                all_checked_state = false;
+            }
+        } else if (item_node.children) {
+            if (!check_if_folder_checked(item_node.children)) {
+                all_checked_state = false;
+            }
+        }
+    });
+    return all_checked_state;
 }
