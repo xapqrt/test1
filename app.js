@@ -449,3 +449,34 @@ function estimate_token_count(text_str) {
     const token_guess = Math.ceil(text_str.length / 4);
     return token_guess;
 }
+
+
+
+
+
+
+
+
+
+
+function update_stats_dashboard() {
+    let aggregate_raw_count = 0;
+    let aggregate_squeezed_count = 0;
+    
+    Object.keys(files_state.flat_files).forEach(file_path => {
+        const file_entry = files_state.flat_files[file_path];
+        if (file_entry.checked) {
+            aggregate_raw_count += estimate_token_count(file_entry.raw);
+            aggregate_squeezed_count += estimate_token_count(file_entry.squeezed);
+        }
+    });
+    
+    let savings_percent = 0;
+    if (aggregate_raw_count > 0) {
+        savings_percent = Math.round(((aggregate_raw_count - aggregate_squeezed_count) / aggregate_raw_count) * 100);
+    }
+    
+    raw_tokens_val.textContent = aggregate_raw_count.toLocaleString();
+    squeezed_tokens_val.textContent = aggregate_squeezed_count.toLocaleString();
+    tokens_saved_val.textContent = `${savings_percent}%`;
+}
