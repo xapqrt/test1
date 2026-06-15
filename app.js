@@ -385,3 +385,16 @@ function strip_multiline_comments(code_str) {
 function strip_console_logs(code_str) {
     return code_str.replace(/\bconsole\.log\s*\([\s\S]*?\);?/g, '');
 }
+
+
+
+
+
+
+
+
+
+
+function strip_excess_empty_lines(code_str) {
+    return code_str.replace(/(\r?\n){3,}/g, '\n\n').trim();
+}
