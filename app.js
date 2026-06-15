@@ -42,3 +42,24 @@ const files_state = {
         drop_zone_thing.classList.remove('dragover_active');
     });
 });
+
+
+
+
+
+
+
+
+
+
+drop_zone_thing.addEventListener('drop', e => {
+    const dropped_items_list = e.dataTransfer.items;
+    if (dropped_items_list) {
+        for (let i = 0; i < dropped_items_list.length; i++) {
+            const current_entry = dropped_items_list[i].webkitGetAsEntry();
+            if (current_entry) {
+                traverse_dropped_entry(current_entry);
+            }
+        }
+    }
+});
