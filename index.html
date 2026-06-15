@@ -16,6 +16,13 @@
             <div id="the_file_tree"></div>
         </div>
         <div id="main_pane">
+            <div id="controls_panel_junk">
+                <h3>Squeeze Settings</h3>
+                <label><input type="checkbox" id="opt_strip_multi" checked> Strip Multi-line Comments</label>
+                <label><input type="checkbox" id="opt_strip_single" checked> Strip Single-line Comments</label>
+                <label><input type="checkbox" id="opt_strip_logs" checked> Strip console.log()</label>
+                <label><input type="checkbox" id="opt_strip_empty" checked> Strip Excessive Empty Lines</label>
+            </div>
         </div>
     </div>
     <script src="app.js"></script>
