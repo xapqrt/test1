@@ -398,3 +398,37 @@ function strip_console_logs(code_str) {
 function strip_excess_empty_lines(code_str) {
     return code_str.replace(/(\r?\n){3,}/g, '\n\n').trim();
 }
+
+
+
+
+
+
+
+
+
+
+function run_squeezer_and_stats() {
+    Object.keys(files_state.flat_files).forEach(file_path => {
+        const file_entry = files_state.flat_files[file_path];
+        let temp_squeezed_code = file_entry.raw;
+        
+        if (opt_strip_multi.checked) {
+            temp_squeezed_code = strip_multiline_comments(temp_squeezed_code);
+        }
+        if (opt_strip_single.checked) {
+            temp_squeezed_code = strip_single_line_comments(temp_squeezed_code);
+        }
+        if (opt_strip_logs.checked) {
+            temp_squeezed_code = strip_console_logs(temp_squeezed_code);
+        }
+        if (opt_strip_empty.checked) {
+            temp_squeezed_code = strip_excess_empty_lines(temp_squeezed_code);
+        }
+        
+        file_entry.squeezed = temp_squeezed_code;
+    });
+    
+    update_stats_dashboard();
+    update_code_preview_panel();
+}
