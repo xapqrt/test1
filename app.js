@@ -480,3 +480,21 @@ function update_stats_dashboard() {
     squeezed_tokens_val.textContent = aggregate_squeezed_count.toLocaleString();
     tokens_saved_val.textContent = `${savings_percent}%`;
 }
+
+
+
+
+
+
+
+
+
+
+function update_code_preview_panel() {
+    const active_file_path = files_state.active_file_path;
+    if (active_file_path && files_state.flat_files[active_file_path]) {
+        code_preview_block.textContent = files_state.flat_files[active_file_path].squeezed;
+    } else {
+        code_preview_block.textContent = 'Select a file to preview...';
+    }
+}
