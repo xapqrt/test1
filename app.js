@@ -63,3 +63,34 @@ drop_zone_thing.addEventListener('drop', e => {
         }
     }
 });
+
+
+
+
+
+
+
+
+
+
+function traverse_dropped_entry(entry_node, target_path_string = '') {
+    const full_node_path = target_path_string ? `${target_path_string}/${entry_node.name}` : entry_node.name;
+    if (entry_node.isFile) {
+        entry_node.file(loaded_file => {
+            process_single_file(loaded_file, full_node_path);
+        });
+    } else if (entry_node.isDirectory) {
+        const dir_reader_object = entry_node.createReader();
+        const parse_directory_entries = () => {
+            dir_reader_object.readEntries(list_of_sub_entries => {
+                if (list_of_sub_entries.length > 0) {
+                    list_of_sub_entries.forEach(sub_entry => {
+                        traverse_dropped_entry(sub_entry, full_node_path);
+                    });
+                    parse_directory_entries();
+                }
+            });
+        };
+        parse_directory_entries();
+    }
+}
