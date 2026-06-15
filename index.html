@@ -23,6 +23,19 @@
                 <label><input type="checkbox" id="opt_strip_logs" checked> Strip console.log()</label>
                 <label><input type="checkbox" id="opt_strip_empty" checked> Strip Excessive Empty Lines</label>
             </div>
+            <div id="stats_panel_junk">
+                <div class="stat_card">Raw Tokens: <span id="raw_tokens_val">0</span></div>
+                <div class="stat_card">Squeezed: <span id="squeezed_tokens_val">0</span></div>
+                <div class="stat_card">Saved: <span id="tokens_saved_val">0%</span></div>
+            </div>
+            <div id="actions_panel_junk">
+                <button id="copy_prompt_btn">Copy Prompt</button>
+                <button id="reset_app_btn">Clear All</button>
+            </div>
+            <div id="preview_panel_junk">
+                <h3>Code Preview</h3>
+                <pre><code id="code_preview_block">Drop files to see preview...</code></pre>
+            </div>
         </div>
     </div>
     <script src="app.js"></script>
