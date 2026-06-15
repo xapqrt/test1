@@ -151,3 +151,43 @@ function store_file_in_state(file_path_string, text_content) {
     run_squeezer_and_stats();
     rebuild_visual_tree_ui();
 }
+
+
+
+
+
+
+
+
+
+
+function toggle_file_checkbox(file_path_string, checked_bool) {
+    if (files_state.flat_files[file_path_string]) {
+        files_state.flat_files[file_path_string].checked = checked_bool;
+    }
+    run_squeezer_and_stats();
+}
+
+
+
+
+
+
+
+
+
+
+function toggle_folder_checkboxes(node_tree_branch, checked_bool) {
+    Object.keys(node_tree_branch).forEach(node_key => {
+        const item_node = node_tree_branch[node_key];
+        if (item_node.isFile) {
+            if (files_state.flat_files[item_node.path]) {
+                files_state.flat_files[item_node.path].checked = checked_bool;
+            }
+        } else if (item_node.children) {
+            toggle_folder_checkboxes(item_node.children, checked_bool);
+        }
+    });
+    run_squeezer_and_stats();
+    rebuild_visual_tree_ui();
+}
