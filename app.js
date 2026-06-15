@@ -1,0 +1,18 @@
+const drop_zone_thing = document.getElementById('drop_zone_thing');
+const the_file_tree = document.getElementById('the_file_tree');
+const code_preview_block = document.getElementById('code_preview_block');
+const raw_tokens_val = document.getElementById('raw_tokens_val');
+const squeezed_tokens_val = document.getElementById('squeezed_tokens_val');
+const tokens_saved_val = document.getElementById('tokens_saved_val');
+const copy_prompt_btn = document.getElementById('copy_prompt_btn');
+const reset_app_btn = document.getElementById('reset_app_btn');
+const opt_strip_multi = document.getElementById('opt_strip_multi');
+const opt_strip_single = document.getElementById('opt_strip_single');
+const opt_strip_logs = document.getElementById('opt_strip_logs');
+const opt_strip_empty = document.getElementById('opt_strip_empty');
+
+const files_state = {
+    tree: {},
+    flat_files: {},
+    active_file_path: null
+};
