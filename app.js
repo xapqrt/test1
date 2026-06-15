@@ -317,3 +317,32 @@ function check_if_folder_checked(node_tree_branch) {
     });
     return all_checked_state;
 }
+
+
+
+
+
+
+
+
+
+
+function mass_toggle_files(checked_bool) {
+    Object.keys(files_state.flat_files).forEach(file_path => {
+        files_state.flat_files[file_path].checked = checked_bool;
+    });
+    run_squeezer_and_stats();
+    rebuild_visual_tree_ui();
+}
+
+
+
+
+
+
+
+
+
+
+document.getElementById('select_all_btn').addEventListener('click', () => mass_toggle_files(true));
+document.getElementById('deselect_all_btn').addEventListener('click', () => mass_toggle_files(false));
