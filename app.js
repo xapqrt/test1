@@ -411,22 +411,22 @@ function strip_excess_empty_lines(code_str) {
 function run_squeezer_and_stats() {
     Object.keys(files_state.flat_files).forEach(file_path => {
         const file_entry = files_state.flat_files[file_path];
-        let temp_squeezed_code = file_entry.raw;
+        let squeezed_code_junk = file_entry.raw;
         
         if (opt_strip_multi.checked) {
-            temp_squeezed_code = strip_multiline_comments(temp_squeezed_code);
+            squeezed_code_junk = strip_multiline_comments(squeezed_code_junk);
         }
         if (opt_strip_single.checked) {
-            temp_squeezed_code = strip_single_line_comments(temp_squeezed_code);
+            squeezed_code_junk = strip_single_line_comments(squeezed_code_junk);
         }
         if (opt_strip_logs.checked) {
-            temp_squeezed_code = strip_console_logs(temp_squeezed_code);
+            squeezed_code_junk = strip_console_logs(squeezed_code_junk);
         }
         if (opt_strip_empty.checked) {
-            temp_squeezed_code = strip_excess_empty_lines(temp_squeezed_code);
+            squeezed_code_junk = strip_excess_empty_lines(squeezed_code_junk);
         }
         
-        file_entry.squeezed = temp_squeezed_code;
+        file_entry.squeezed = squeezed_code_junk;
     });
     
     update_stats_dashboard();
