@@ -359,3 +359,16 @@ document.getElementById('deselect_all_btn').addEventListener('click', () => mass
 function strip_single_line_comments(code_str) {
     return code_str.replace(/([^:\\]|^)\/\/.*$/gm, '$1');
 }
+
+
+
+
+
+
+
+
+
+
+function strip_multiline_comments(code_str) {
+    return code_str.replace(/\/\*[\s\S]*?\*\//g, '');
+}
