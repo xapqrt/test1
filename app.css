@@ -296,3 +296,34 @@ button:hover {
 ::-webkit-scrollbar-thumb:hover {
     background: var(--accent);
 }
+
+.tree_node_row:active {
+    transform: scale(0.98);
+}
+
+#controls_panel_junk label:active {
+    transform: scale(0.97);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+@keyframes pulse_border_glow {
+    0% {
+        border-color: var(--border-color);
+        box-shadow: none;
+    }
+    50% {
+        border-color: var(--accent);
+        box-shadow: 0 0 12px var(--accent-dim);
+    }
+    100% {
+        border-color: var(--border-color);
+        box-shadow: none;
+    }
+}
+
+#drop_zone_thing:hover {
+    animation: pulse_border_glow 2s infinite ease-in-out;
+}
