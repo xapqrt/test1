@@ -98,3 +98,21 @@ function traverse_dropped_entry(entry_node, target_path_string = '') {
         parse_directory_entries();
     }
 }
+
+
+
+
+
+
+
+
+
+
+function process_single_file(file_ref, file_path_string) {
+    const file_reader_inst = new FileReader();
+    file_reader_inst.onload = () => {
+        const text_content = file_reader_inst.result;
+        store_file_in_state(file_path_string, text_content);
+    };
+    file_reader_inst.readAsText(file_ref);
+}
