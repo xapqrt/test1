@@ -519,3 +519,36 @@ function generate_squeezed_prompt() {
     });
     return result_prompt_str;
 }
+
+
+
+
+
+
+
+
+
+
+function copy_prompt_to_clipboard() {
+    const prompt_text = generate_squeezed_prompt();
+    navigator.clipboard.writeText(prompt_text).then(() => {
+        const original_btn_label = copy_prompt_btn.textContent;
+        copy_prompt_btn.textContent = 'Copied!';
+        copy_prompt_btn.style.backgroundColor = 'hsl(120, 70%, 40%)';
+        setTimeout(() => {
+            copy_prompt_btn.textContent = original_btn_label;
+            copy_prompt_btn.style.backgroundColor = '';
+        }, 1500);
+    });
+}
+
+
+
+
+
+
+
+
+
+
+copy_prompt_btn.addEventListener('click', copy_prompt_to_clipboard);
