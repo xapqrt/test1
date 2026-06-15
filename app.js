@@ -346,3 +346,16 @@ function mass_toggle_files(checked_bool) {
 
 document.getElementById('select_all_btn').addEventListener('click', () => mass_toggle_files(true));
 document.getElementById('deselect_all_btn').addEventListener('click', () => mass_toggle_files(false));
+
+
+
+
+
+
+
+
+
+
+function strip_single_line_comments(code_str) {
+    return code_str.replace(/([^:\\]|^)\/\/.*$/gm, '$1');
+}
