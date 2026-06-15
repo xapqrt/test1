@@ -552,3 +552,38 @@ function copy_prompt_to_clipboard() {
 
 
 copy_prompt_btn.addEventListener('click', copy_prompt_to_clipboard);
+
+
+
+
+
+
+
+
+
+
+function reset_application_state() {
+    files_state.tree = {};
+    files_state.flat_files = {};
+    files_state.active_file_path = null;
+    the_file_tree.innerHTML = '';
+    code_preview_block.textContent = 'Drop files to see preview...';
+    raw_tokens_val.textContent = '0';
+    squeezed_tokens_val.textContent = '0';
+    tokens_saved_val.textContent = '0%';
+}
+
+
+
+
+
+
+
+
+
+
+reset_app_btn.addEventListener('click', reset_application_state);
+
+[opt_strip_multi, opt_strip_single, opt_strip_logs, opt_strip_empty].forEach(opt_el => {
+    opt_el.addEventListener('change', run_squeezer_and_stats);
+});
