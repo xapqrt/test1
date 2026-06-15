@@ -255,6 +255,22 @@ function generate_tree_element(node_branch_obj) {
         node_container.className = item_node.isFile ? 'file_node' : 'folder_node';
         node_container.appendChild(node_element_row);
         
+        if (item_node.isFile) {
+            if (files_state.active_file_path === item_node.path) {
+                node_element_row.classList.add('active_file_row');
+            }
+            node_element_row.addEventListener('click', (e) => {
+                if (e.target.tagName !== 'INPUT') {
+                    document.querySelectorAll('.tree_node_row').forEach(row => {
+                        row.classList.remove('active_file_row');
+                    });
+                    node_element_row.classList.add('active_file_row');
+                    files_state.active_file_path = item_node.path;
+                    update_code_preview_panel();
+                }
+            });
+        }
+        
         if (!item_node.isFile && item_node.children) {
             const child_container_div = document.createElement('div');
             child_container_div.className = 'tree_node_children';
