@@ -168,3 +168,57 @@ button:hover {
     background-color: var(--border-color);
     box-shadow: none;
 }
+
+#stats_panel_junk {
+    display: flex;
+    gap: 16px;
+}
+
+.stat_card {
+    flex: 1;
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.stat_card span {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-top: 6px;
+}
+
+#preview_panel_junk {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+}
+
+#preview_panel_junk h3 {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+#preview_panel_junk pre {
+    flex: 1;
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px;
+    overflow: auto;
+}
+
+#preview_panel_junk code {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    white-space: pre-wrap;
+    word-break: break-all;
+}
