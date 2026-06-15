@@ -31,3 +31,37 @@ body {
     align-items: center;
     overflow-x: hidden;
 }
+
+#drop_zone_thing {
+    border: 2px dashed var(--border-color);
+    border-radius: 12px;
+    padding: 40px 20px;
+    text-align: center;
+    background-color: var(--bg-card);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#drop_zone_thing.dragover_active {
+    border-color: var(--accent);
+    background-color: var(--accent-dim);
+    box-shadow: 0 0 20px var(--accent-dim);
+    transform: scale(0.98);
+}
+
+#drop_zone_thing h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+#drop_zone_thing p {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
