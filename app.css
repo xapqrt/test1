@@ -222,3 +222,77 @@ button:hover {
     white-space: pre-wrap;
     word-break: break-all;
 }
+
+.tree_node {
+    display: flex;
+    flex-direction: column;
+    margin-left: 12px;
+}
+
+.tree_node_row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    font-size: 0.875rem;
+    user-select: none;
+}
+
+.tree_node_row:hover {
+    background-color: var(--bg-input);
+}
+
+.tree_node_row.active_file_row {
+    background-color: var(--accent-dim);
+    border-left: 2px solid var(--accent);
+}
+
+.tree_node_row input[type="checkbox"] {
+    cursor: pointer;
+    accent-color: var(--accent);
+}
+
+.node_icon {
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+}
+
+.node_name {
+    color: var(--text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.folder_node > .tree_node_children {
+    display: flex;
+    flex-direction: column;
+}
+
+.collapsed_folder > .tree_node_children {
+    display: none;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
